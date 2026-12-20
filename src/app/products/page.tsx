@@ -29,15 +29,15 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
       <h1 className="text-3xl font-bold">{sp.q ? <>Results for “<span className="text-gold">{params.q}</span>”</> : "All products"}</h1>
       <p className="mt-1 text-sm text-muted">{result.total} product{result.total === 1 ? "" : "s"}</p>
 
-      <div className="mt-5 flex flex-wrap gap-2">
-        <Link href="/products" className={`rounded-full border px-4 py-1.5 text-sm ${!sp.category ? "border-gold bg-gold text-ink" : "border-gold/30 hover:bg-gold/10"}`}>All</Link>
+      <div className="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
+        <Link href="/products" className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm ${!sp.category ? "border-gold bg-gold text-ink" : "border-gold/30 hover:bg-gold/10"}`}>All</Link>
         {cats.map((c) => (
-          <Link key={c.id} href={`/products?category=${c.slug}`} className={`rounded-full border px-4 py-1.5 text-sm ${sp.category === c.slug ? "border-gold bg-gold text-ink" : "border-gold/30 hover:bg-gold/10"}`}>{c.name}</Link>
+          <Link key={c.id} href={`/products?category=${c.slug}`} className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm ${sp.category === c.slug ? "border-gold bg-gold text-ink" : "border-gold/30 hover:bg-gold/10"}`}>{c.name}</Link>
         ))}
       </div>
 
-      <form className="mt-5 grid gap-3 rounded-xl border border-gold/20 bg-ink-2 p-4 sm:grid-cols-2 lg:grid-cols-6">
-        <input name="q" defaultValue={sp.q} placeholder="Search…" className={`${field} lg:col-span-2`} />
+      <form className="mt-5 grid grid-cols-2 gap-3 rounded-2xl border border-gold/20 bg-ink-2 p-4 lg:grid-cols-6">
+        <input name="q" defaultValue={sp.q} placeholder="Search…" className={`${field} col-span-2`} />
         {sp.category && <input type="hidden" name="category" value={sp.category} />}
         <input name="min" type="number" min="0" defaultValue={sp.min} placeholder="Min ETB" className={field} />
         <input name="max" type="number" min="0" defaultValue={sp.max} placeholder="Max ETB" className={field} />
@@ -48,7 +48,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
           <option value="newest">Newest</option><option value="popular">Most popular</option>
           <option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option>
         </select>
-        <button className="btn-gold rounded-lg py-2 sm:col-span-2 lg:col-span-6">Apply filters</button>
+        <button className="btn-gold col-span-2 rounded-lg py-2.5 lg:col-span-6">Apply filters</button>
       </form>
 
       {result.items.length === 0 ? (
@@ -58,7 +58,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
           <Link href="/products" className="mt-4 inline-block text-gold underline">Clear filters</Link>
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
           {result.items.map((p) => <ProductCard key={p.id} p={p} rating={ratings.get(p.id)} wished={wished.has(p.id)} />)}
         </div>
       )}

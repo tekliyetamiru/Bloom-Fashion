@@ -1,6 +1,7 @@
 import { db } from "./db";
 import { formatETB } from "./currency";
 import { emailHtml, escapeHtml as e, sendEmail } from "./email";
+import { siteUrl } from "./site-url";
 
 type Kind = "placed" | "paid" | "status";
 const STATUS_TEXT: Record<string, string> = { CONFIRMED: "has been confirmed", SHIPPED: "is on its way", DELIVERED: "has been delivered. Enjoy!", CANCELLED: "has been cancelled" };
@@ -8,7 +9,7 @@ const STATUS_TEXT: Record<string, string> = { CONFIRMED: "has been confirmed", S
 export async function sendOrderEmail(orderId: string, kind: Kind, status?: string) {
   const o = await db.order.findUnique({ where: { id: orderId }, include: { items: true, user: { select: { email: true } } } });
   if (!o) return;
-  const base = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
+  const base = siteUrl();
   const link = `${base}/orders/${o.id}`;
   const lines = o.items.map((i) => `${i.nameSnapshot}${i.size ? ` (${i.size})` : ""} x ${i.quantity} — ${formatETB(Number(i.unitPriceEtb) * i.quantity)}`);
   const table = `<table style="width:100%;font-size:14px;border-collapse:collapse">${o.items.map((i) => `<tr><td style="padding:6px 0;border-bottom:1px solid #333">${e(i.nameSnapshot)}${i.size ? ` (${e(i.size)})` : ""} × ${i.quantity}</td><td style="text-align:right;border-bottom:1px solid #333">${e(formatETB(Number(i.unitPriceEtb) * i.quantity))}</td></tr>`).join("")}

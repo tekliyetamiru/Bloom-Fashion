@@ -1,6 +1,7 @@
 import { emailHtml, escapeHtml as e } from "./email";
+import { siteUrl } from "./site-url";
 
-const base = () => (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const base = () => siteUrl();
 const button = (href: string, label: string) =>
   `<p><a href="${e(href)}" style="display:inline-block;background:#d4af37;color:#0b0b0b;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">${e(label)}</a></p>
    <p style="font-size:12px;color:#aaa">If the button doesn't work, copy this link into your browser:<br><span style="word-break:break-all">${e(href)}</span></p>`;

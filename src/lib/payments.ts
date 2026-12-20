@@ -2,6 +2,7 @@ import type { PaymentMode, Prisma } from "@prisma/client";
 import { audit } from "./audit";
 import { ChapaError, ChapaNetworkError, credsFor, initializeTransaction, isConfigured, verifyTransaction } from "./chapa";
 import { db } from "./db";
+import { siteUrl } from "./site-url";
 import { queueEmail } from "./email";
 import { sendOrderEmail } from "./order-emails";
 import { num } from "./pricing";
@@ -16,7 +17,7 @@ export async function availableModes(): Promise<Modes> {
 }
 
 const newTxRef = (orderNumber: string) => `BF-${orderNumber}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
-const appUrl = () => (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const appUrl = () => siteUrl();
 const localPhone = (p: string) => (p.startsWith("+251") ? `0${p.slice(4)}` : p);
 
 async function notifyAdmins(title: string, body: string, link = "/admin/payments") {

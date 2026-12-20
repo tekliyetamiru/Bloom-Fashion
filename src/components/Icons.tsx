@@ -1,0 +1,14 @@
+type P = { className?: string };
+const base = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+export const IconSearch = ({ className }: P) => <svg {...base} className={className}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>;
+export const IconHeart = ({ className }: P) => <svg {...base} className={className}><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.4 12 21 12 21Z" /></svg>;
+export const IconBag = ({ className }: P) => <svg {...base} className={className}><path d="M5 8h14l-1 12H6L5 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>;
+export const IconUser = ({ className }: P) => <svg {...base} className={className}><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>;
+export const IconMenu = ({ className }: P) => <svg {...base} className={className}><path d="M4 7h16M4 12h16M4 17h16" /></svg>;
+export const IconClose = ({ className }: P) => <svg {...base} className={className}><path d="M6 6l12 12M18 6 6 18" /></svg>;
+export const IconHome = ({ className }: P) => <svg {...base} className={className}><path d="M3 11 12 3l9 8" /><path d="M5 10v10h14V10" /></svg>;
+export const IconGrid = ({ className }: P) => <svg {...base} className={className}><rect x="4" y="4" width="6.5" height="6.5" rx="1.2" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" /></svg>;
+export const IconTruck = ({ className }: P) => <svg {...base} className={className}><path d="M2 6h11v10H2z" /><path d="M13 9h4l3 3v4h-7" /><circle cx="7" cy="17.5" r="1.8" /><circle cx="17" cy="17.5" r="1.8" /></svg>;
+export const IconLock = ({ className }: P) => <svg {...base} className={className}><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>;
+export const IconChat = ({ className }: P) => <svg {...base} className={className}><path d="M4 5h16v11H9l-5 4V5Z" /></svg>;
+export const IconBox = ({ className }: P) => <svg {...base} className={className}><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" /><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9" /></svg>;

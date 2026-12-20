@@ -30,16 +30,16 @@ export function AddToCart({ productId, sizes, stock }: { productId: string; size
           <p className="mb-2 text-sm text-muted">Size</p>
           <div className="flex flex-wrap gap-2">
             {sizes.map((s) => (
-              <button key={s} onClick={() => setSize(s)} className={`min-w-12 rounded-lg border px-3 py-2 text-sm ${size === s ? "border-gold bg-gold text-ink" : "border-white/20 hover:border-gold"}`}>{s}</button>
+              <button key={s} onClick={() => setSize(s)} className={`min-h-11 min-w-12 rounded-lg border px-3.5 py-2.5 text-sm ${size === s ? "border-gold bg-gold text-ink" : "border-white/20 hover:border-gold"}`}>{s}</button>
             ))}
           </div>
         </div>
       )}
       <div className="flex items-center gap-3">
         <div className="flex items-center rounded-lg border border-white/20">
-          <button onClick={() => setQty((q) => Math.max(1, q - 1))} className="px-3 py-2" aria-label="Decrease">−</button>
+          <button onClick={() => setQty((q) => Math.max(1, q - 1))} className="px-4 py-3" aria-label="Decrease">−</button>
           <span className="w-8 text-center">{qty}</span>
-          <button onClick={() => setQty((q) => Math.min(Math.min(10, stock), q + 1))} className="px-3 py-2" aria-label="Increase">+</button>
+          <button onClick={() => setQty((q) => Math.min(Math.min(10, stock), q + 1))} className="px-4 py-3" aria-label="Increase">+</button>
         </div>
         <button onClick={add} disabled={busy || out} className="btn-gold flex-1 rounded-lg py-3 disabled:opacity-50">
           {out ? "Out of stock" : busy ? "Adding…" : "Add to cart"}

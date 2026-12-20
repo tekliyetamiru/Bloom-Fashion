@@ -57,11 +57,11 @@ export function CartView({ initial, zones }: { initial: PricedCart; zones: Zone[
                 <p className="text-sm text-gold">{formatETB(l.unit)}</p>
                 {l.problem && <p className="text-sm text-red-400">{l.problem}</p>}
               </div>
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center rounded-lg border border-white/20">
-                  <button disabled={busy} onClick={() => post("/api/cart", { action: "set", itemId: l.id, quantity: l.qty - 1 })} className="px-3 py-1" aria-label="Decrease">−</button>
+                  <button disabled={busy} onClick={() => post("/api/cart", { action: "set", itemId: l.id, quantity: l.qty - 1 })} className="px-4 py-2" aria-label="Decrease">−</button>
                   <span className="w-8 text-center">{l.qty}</span>
-                  <button disabled={busy} onClick={() => post("/api/cart", { action: "set", itemId: l.id, quantity: l.qty + 1 })} className="px-3 py-1" aria-label="Increase">+</button>
+                  <button disabled={busy} onClick={() => post("/api/cart", { action: "set", itemId: l.id, quantity: l.qty + 1 })} className="px-4 py-2" aria-label="Increase">+</button>
                 </div>
                 <div className="flex items-center gap-4">
                   <span className="font-semibold">{formatETB(l.lineTotal)}</span>

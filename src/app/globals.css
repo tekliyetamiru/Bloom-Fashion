@@ -3,21 +3,50 @@
 @tailwind utilities;
 
 :root {
-  --bg: #0b0b0b;
-  --bg-2: #171717;
-  --gold: #d4af37;
-  --gold-light: #f5d76e;
-  --text: #ffffff;
-  --text-muted: #bdbdbd;
+  --bg: #0b0b0b; --bg-2: #171717; --gold: #d4af37; --gold-light: #f5d76e; --text: #ffffff; --text-muted: #bdbdbd;
 }
 
-body { background: var(--bg); color: var(--text); }
-.gold-text {
-  background: linear-gradient(135deg, var(--gold), var(--gold-light));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+body {
+  color: var(--text);
+  background-color: var(--bg);
+  background-image: radial-gradient(900px 500px at 85% -5%, rgba(212,175,55,.09), transparent 70%),
+                    radial-gradient(700px 400px at -5% 30%, rgba(212,175,55,.05), transparent 70%);
+  background-attachment: fixed;
 }
-.btn-gold {
-  background: linear-gradient(135deg, var(--gold), var(--gold-light));
-  color: #0b0b0b; font-weight: 600; transition: transform .15s, box-shadow .15s;
+h1, .font-display { font-family: var(--font-display), Georgia, serif; letter-spacing: -0.01em; }
+::selection { background: var(--gold); color: #0b0b0b; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+* { scrollbar-width: thin; scrollbar-color: #3a3a3a transparent; }
+
+.gold-text { background: linear-gradient(135deg, var(--gold), var(--gold-light)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+@layer components {
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: #0b0b0b; font-weight: 600; transition: transform .15s, box-shadow .2s, filter .2s;
+  }
+  .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(212,175,55,.3); filter: brightness(1.05); }
+  .btn-gold:active { transform: translateY(0); }
+  .btn-outline { border: 1px solid var(--gold); color: var(--gold); font-weight: 600; transition: background .2s; }
+  .btn-outline:hover { background: rgba(212,175,55,.12); }
+  .section-title { font-family: var(--font-display), Georgia, serif; font-size: 1.6rem; font-weight: 700; position: relative; padding-bottom: .55rem; }
+  .section-title::after { content: ""; position: absolute; left: 0; bottom: 0; width: 44px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
 }
-.btn-gold:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(212,175,55,.25); }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fade-up .6s ease-out both; }
+.fade-up-2 { animation: fade-up .6s .12s ease-out both; }
+.fade-up-3 { animation: fade-up .6s .24s ease-out both; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.skeleton { background: linear-gradient(110deg, #1a1a1a 30%, #2a2a2a 50%, #1a1a1a 70%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; border-radius: .75rem; }
+
+/* iOS Safari zooms the page when an input smaller than 16px gets focus. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

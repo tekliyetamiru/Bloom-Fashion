@@ -17,8 +17,8 @@ async function post(url: string, body: unknown): Promise<Result> {
 
 function Shell({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
   return (
-    <main className="flex min-h-screen items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-2xl border border-gold/30 bg-ink-2 p-8 shadow-xl">
+    <main className="flex min-h-[75vh] items-center justify-center p-4">
+      <div className="fade-up w-full max-w-md rounded-2xl border border-gold/30 bg-ink-2 p-6 shadow-gold sm:p-8">
         <h1 className="gold-text text-3xl font-bold">{title}</h1>
         {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
         <div className="mt-6">{children}</div>
