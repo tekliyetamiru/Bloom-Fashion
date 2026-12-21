@@ -1,7 +1,7 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
-import { DemoBanner } from "@/components/DemoBanner";
+// import { DemoBanner } from "@/components/DemoBanner";
 import { Footer, Header, MobileTabs } from "@/components/SiteChrome";
 import { getSettings } from "@/lib/catalog";
 
@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${sans.variable} ${display.variable}`}>
       <body className="min-h-screen pb-16 font-sans antialiased md:pb-0">
-        <DemoBanner />
+        {/* <DemoBanner /> */}
         <Header />
         {children}
         <Footer />
